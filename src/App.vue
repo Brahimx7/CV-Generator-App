@@ -17,13 +17,40 @@ const Lang= ref('')
 const TU= ref('')
 const Description= ref('')
 const PN= ref('')
+
+
+function reset(){
+fullName.value = ''
+profession.value = ''
+email.value = ''
+city.value = ''
+tel.value = ''
+School.value = ''
+Degree.value = ''
+Field.value = ''
+Obj.value = ''
+Experience.value ='' 
+TS.value = ''
+SS.value =''
+Lang.value = ''
+TU.value = ''
+Description.value =''
+PN= ''
+}
+
 </script>
 
 <template>
+  <nav class="nav">
+<h2 id="name">ResumeCraft</h2>
+<ul>
+  <li>Sign in</li>
+  <li>Contact us</li>
+</ul>
+  </nav>
   <div class="evr">
-    <div class="left">
-      <h2 id="name">ResumeCraft</h2>
 
+    <div class="left">
       <h2>Welcome</h2>
 
       <h2 id="name2">
@@ -94,7 +121,7 @@ const PN= ref('')
             </fieldset>
 
         <button type="submit">Generate My CV</button>
-        <button type="reset">Reset</button>
+        <button type="reset" @click="reset">Reset</button>
       </form>
     </div>
 
@@ -236,8 +263,38 @@ const PN= ref('')
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 
-body {
-  background-color: #0b0f19;
+.nav{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+   padding: 18px 50px;
+  background: rgba(15, 15, 15, 0.95);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav ul {
+    display: flex;
+    gap: 35px;
+
+    list-style: none;
+
+}
+
+.nav ul li{
+  background: linear-gradient(to right, hsl(240, 100%, 50%),hsl(240, 100%, 30%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px;
+}
+.nav ul li:hover{
+  opacity: 0.95;
+  box-shadow: 0px 4px 20px hsl(0, 0%, 20%);
+  
+}
+body{
+  background-color: hsl(0, 0%, 5%);
 }
 
 .evr {
@@ -294,10 +351,17 @@ body {
   background: #333;
   padding: 20px;
 }
-
+.r1 p{
+     overflow-wrap: break-word;
+    word-break: break-word;
+}
 .r2 {
   width: 65%;
   padding: 20px;
+}
+.r2 p{
+    overflow-wrap: break-word;
+    word-break: break-word;
 }
 
 .right h2:not(.cv-name) {
