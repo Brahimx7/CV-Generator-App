@@ -4,7 +4,8 @@
 <h2 id="name"><RouterLink to="/">ResumeCraft  </RouterLink></h2>
 <ul>
   <li><RouterLink to="/signin">Sign In</RouterLink></li>
-  <li>Contact us</li>
+  <li><RouterLink to="/contact"> Contact us </RouterLink></li>
+
 </ul>
   </nav>
 

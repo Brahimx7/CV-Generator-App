@@ -8,9 +8,9 @@ const Username = ref ('')
 const mail = ref ('')
 const password = ref ('')
 const showPassword= ref(false)
-const router=useRouter()
-const userStore = useUserStore()
 
+const userStore = useUserStore()
+const router=useRouter()
 function submitForm() {
   userStore.username = Username.value
 
@@ -20,8 +20,9 @@ function submitForm() {
 }
 
 
-
 </script>
+
+
 <template>
     <Navbar />
 
