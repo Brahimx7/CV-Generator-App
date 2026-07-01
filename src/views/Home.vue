@@ -1,6 +1,9 @@
 <script setup>
 import NavBar from '../components/NavBar.vue'
 import { ref } from 'vue'
+import t1 from '../Templates/template.vue'
+import t2 from '../Templates/template copy.vue'
+import t3 from '../Templates/template copy 2.vue'
 
 import { useUserStore } from '../stores/user'
 
@@ -42,7 +45,6 @@ TU.value = ''
 Description.value =''
 PN= ''
 }
-
 
 
 </script>
@@ -109,10 +111,31 @@ PN= ''
   <h2 class="choose">Choose your template </h2>
   
 
+<div class="slider">
+    <div class="slides">
+        <t1 class="slide"/>
+        <t2 class="slide"/>
+        <t3 class="slide"/>
+    </div>
+    <buton class="prev" @click="prevslide"><</buton>
+    <button class="next" @click="nextslide">></button>
+
+</div>
+
+
+
 </template>
 
 <style>
-
+.slider{
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+.slide{
+    display: none;
+    width: 100%;
+}
 
 
 body{

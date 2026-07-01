@@ -1,6 +1,6 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import { ref } from 'vue'
+import {onMounted, ref } from 'vue'
 import Navbar from '../components/Navbar.vue'
 import { useUserStore } from '../stores/user'
 
@@ -18,7 +18,10 @@ function submitForm() {
 
   router.push('/')
 }
-
+const usernameinput = ref(null)
+onMounted(()=>{
+    usernameinput.value.focus()
+})
 
 </script>
 
@@ -30,7 +33,7 @@ function submitForm() {
         <form class="signup-form" @submit.prevent="submitForm">
             <fieldset>
                 <label for="username">Username : </label>
-                <input type="text" required v-model="Username"><br>
+                <input type="text" required v-model="Username" ref="usernameinput"><br>
                 <label for="email">Email:</label>
                 <input type="email" required v-model="mail"><br>
                 <label for="pass">Password : </label>
