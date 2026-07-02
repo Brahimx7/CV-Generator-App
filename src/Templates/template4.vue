@@ -1,7 +1,9 @@
 <script></script>
 <template>
 
-<div class="right">
+
+<div class="preview">
+ <div class="right">
    <h2 class="cv-name">
   {{ fullName || "Sarah Johnson" }}
 </h2>
@@ -113,74 +115,78 @@
         </div>
 
     </div>
+ </div>
 </div>
-
 </template>
 
 
 
 
 
-
-<style>
+<style scoped>
+.right:hover{
+     transform: translateY(-3px);
+    box-shadow: 8px 12px rgba(253, 253, 253, 0.12);
+}
 .right {
-  background: black;
-  border-radius: 12px;
-  width: 500px;
-  
+    width: 300px;
+    min-height: 425px;
+    background: #000000;
+    border-radius: 10px;
+    overflow: hidden;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .cv-name {
-  text-align: center;
-  color: white;
-  padding: 20px;
-  font-size: 25px;
+    text-align: center;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
 .cv-body {
-  display: flex;
+    display: flex;
 }
 
 .r1 {
-  width: 35%;
-  background: #333;
-  padding: 20px;
+    width: 35%;
+    background: #333;
+    padding: 10px;
+    box-sizing: border-box;
 }
-.r1 p{
-     overflow-wrap: break-word;
-    word-break: break-word;
-}
+
 .r2 {
-  width: 65%;
-  padding: 20px;
-}
-.r2 p{
-    overflow-wrap: break-word;
-    word-break: break-word;
+    width: 65%;
+    padding: 10px;
+    box-sizing: border-box;
 }
 
 .right h2:not(.cv-name) {
-  color: #b3c5ec;
-  margin-bottom: 10px;
-  font-size: 20px;
+    color: #b3c5ec;
+    font-size: 11px;
+    margin: 8px 0 5px;
 }
 
 .right p {
-  margin-bottom: 15px;
-  color: white;
-  font-size: 15px;
+    color: white;
+    font-size: 8px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    word-break: break-word;
+}
+
+.right strong {
+    font-size: 8px;
 }
 
 .right ul {
-    padding-left: 16px;
-    margin-bottom: 14px;
+    padding-left: 12px;
+    margin: 4px 0;
 }
 
 .right li {
-    font-size: 0.85rem;
-    color: #eaecee;
-    margin-bottom: 6px;
+    font-size: 8px;
+    margin-bottom: 3px;
 }
-
-
 </style>

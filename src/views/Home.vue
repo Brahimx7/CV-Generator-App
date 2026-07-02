@@ -1,13 +1,19 @@
 <script setup>
 import NavBar from '../components/NavBar.vue'
 import { ref } from 'vue'
-import t1 from '../Templates/template.vue'
-import t2 from '../Templates/template copy.vue'
-import t3 from '../Templates/template copy 2.vue'
+import t1 from '../Templates/template1.vue'
+import t2 from '../Templates/template2.vue'
+import t3 from '../Templates/template3.vue'
+import t4 from '../Templates/template4.vue'
+import t5 from '../Templates/template5.vue'
+import t6 from '../Templates/template6.vue'
+import t7 from '../Templates/template7.vue'
+import t8 from '../Templates/template8.vue'
+import t9 from '../Templates/template9.vue'
 
-import { useUserStore } from '../stores/user'
+import { userUsername } from '../stores/user'
 
-const userStore = useUserStore()
+const userStore = userUsername()
 
 const fullName = ref('')
 const profession = ref('')
@@ -111,32 +117,126 @@ PN= ''
   <h2 class="choose">Choose your template </h2>
   
 
-<div class="slider">
-    <div class="slides">
-        <t1 class="slide"/>
-        <t2 class="slide"/>
-        <t3 class="slide"/>
-    </div>
-    <buton class="prev" @click="prevslide"><</buton>
-    <button class="next" @click="nextslide">></button>
+
+
+
+<div class="slides">
+
+  <div class="template-card">
+    <t1 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t2 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t3 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t4 class="slide" />
+   
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t5 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t6 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t7 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+   
+  </div>
+
+  <div class="template-card">
+    <t8 class="slide" />
+   
+      <button class="use-btn">Use Template</button>
+    
+  </div>
+
+  <div class="template-card">
+    <t9 class="slide" />
+    
+      <button class="use-btn">Use Template</button>
+    
+  </div>
 
 </div>
+
+
 
 
 
 </template>
 
 <style>
-.slider{
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-}
-.slide{
-    display: none;
-    width: 100%;
+
+.slides{
+    display:grid;
+   grid-template-columns: repeat(3,1fr);
+    gap: 40px;
 }
 
+.template-card {
+    position: relative;
+    display: inline-block;
+    border-radius: 15px;
+    
+}
+
+
+
+
+
+.template-card:hover .use-btn {
+    opacity: 1;
+}
+
+
+.use-btn {
+    padding: 12px 24px;
+    font-size: 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right,hsl(0, 0%, 50%),hsl(0, 0%, 20%));
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 150px;
+    position: absolute;
+    left: 28%;
+    top: 40%;
+    opacity: 0;
+}
+
+.use-btn:hover {
+    transform: scale(1.30);
+    
+}
 
 body{
   background-color: hsl(0, 0%, 5%);
@@ -243,6 +343,7 @@ padding: 30px;
     text-align: center;
     margin-bottom: 200px;
 }
+
 
 
 

@@ -2,15 +2,16 @@
 import { useRouter } from 'vue-router'
 import {onMounted, ref } from 'vue'
 import Navbar from '../components/Navbar.vue'
-import { useUserStore } from '../stores/user'
+import { userUsername } from '../stores/user'
 
 const Username = ref ('')
 const mail = ref ('')
 const password = ref ('')
 const showPassword= ref(false)
 
-const userStore = useUserStore()
+const userStore = userUsername()
 const router=useRouter()
+
 function submitForm() {
   userStore.username = Username.value
 
@@ -18,6 +19,7 @@ function submitForm() {
 
   router.push('/')
 }
+
 const usernameinput = ref(null)
 onMounted(()=>{
     usernameinput.value.focus()
@@ -35,9 +37,9 @@ onMounted(()=>{
                 <label for="username">Username : </label>
                 <input type="text" required v-model="Username" ref="usernameinput"><br>
                 <label for="email">Email:</label>
-                <input type="email" required v-model="mail"><br>
+                <input type="email" required v-model="mail" ><br>
                 <label for="pass">Password : </label>
-                <input :type="showPassword ? 'text' : 'password' " minlength="8" v-model="password">
+                <input :type="showPassword ? 'text' : 'password' " minlength="8" v-model="password" required>
                 <label>
                 <input type="checkbox" v-model="showPassword">
                 Show Password
@@ -75,15 +77,10 @@ fieldset{
     background:#151b29;
     padding:35px;
     border-radius:18px;
-    box-shadow:0 10px 30px rgba(0,0,0,.45);
+    box-shadow:0 10px 30px rgba(54, 47, 47, 0.45);
 }
 
-legend{
-    font-size:30px;
-    font-weight:bold;
-    color:#7c5cff;
-    margin-bottom:20px;
-}
+
 
 label{
     display:block;
@@ -129,7 +126,7 @@ button{
 }
 
 button[type="submit"]{
-    background:linear-gradient(90deg,#4f6cff,#7c5cff);
+    background:linear-gradient(to right,#4f6cff,#3b06fb);
     color:white;
 }
 

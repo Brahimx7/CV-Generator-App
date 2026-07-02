@@ -1,8 +1,9 @@
 <script></script>
 <template>
 
-<div class="right">
-  <h2 style="color: white;">template 1</h2>
+
+<div class="preview">
+ <div class="right">
    <h2 class="cv-name">
   {{ fullName || "Sarah Johnson" }}
 </h2>
@@ -114,8 +115,8 @@
         </div>
 
     </div>
+ </div>
 </div>
-
 </template>
 
 
@@ -124,11 +125,18 @@
 
 
 <style scoped>
+
+.preview .right {
+    transform: scale(0.45);
+    transform-origin: top center;
+}
+
 .right {
   background: black;
   border-radius: 12px;
-  width: 500px;
-  
+  width: 744px;
+    min-height: 900px;
+    margin: 20px auto;
 }
 
 .cv-name {
