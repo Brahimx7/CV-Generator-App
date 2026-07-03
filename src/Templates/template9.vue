@@ -1,192 +1,128 @@
-<script></script>
+<script setup>
+
+</script>
+
 <template>
+<div class="resume">
 
+    <div class="header">
+        <h1>Sarah Johnson</h1>
+        <p>Front-End Developer</p>
+    </div>
 
-<div class="preview">
- <div class="right">
-   <h2 class="cv-name">
-  {{ fullName || "Sarah Johnson" }}
-</h2>
+    <div class="content">
 
-    <div class="cv-body">
+        <div class="left">
 
-        <div class="r1">
-            <h2>CONTACT</h2>
-           <p><strong> Address / City </strong></p>
-            <p>
-              {{ city || "Rabat, Morocco" }}
+            <section>
+                <h3>CONTACT</h3>
+                 <ul>
+                    <li>Rabat, Morocco</li>
+                    <li>📞 +212 612 345 678</li>
+                    <li>✉ sarahj@gmail.com</li>
+                 </ul>
                 
-            </p>
+            </section>
 
-             <p><strong>  Phone Number </strong></p>
-            <p>
-               {{tel || "+212 612 345 678" }}
-                
-            </p>
+            <section>
+                <h3>SKILLS</h3>
 
-             <p><strong>  Email</strong></p>
-            <p>
-               {{ email || "sarahj@gmail.com" }}
-                
-            </p>
+                <h4>Technical Skills</h4>
+                <p>HTML, CSS, JavaScript, Vue.js, Git, GitHub</p>
 
-            <h2>SKILLS</h2>
-             
-            <p><strong>Technical Skills</strong></p>
-            <p>
-                
-                {{ TS || "HTML, CSS, JavaScript, Vue.js, Git, GitHub" }}
-                
-            </p>
+                <h4>Soft Skills</h4>
+                <p>Communication, Teamwork, Leadership, Problem Solving</p>
+            </section>
 
-            <p><strong>Soft Skills</strong></p>
-            <p>
-                
-                 {{ SS || "Teamwork, Communication, Problem Solving, Time Management, Adaptability" }}
-                
-            </p>
+            <section>
+                <h3>LANGUAGES</h3>
 
-            <h2>LANGUAGES</h2>
+                <p>Arabic, English, French</p>
+            </section>
 
-            <p>
-                {{ Lang || "Arabic (Native), English (Advanced), French (Intermediate)" }}
-                
-            </p>
         </div>
 
-        <div class="r2">
-            <h2>OBJECTIVE</h2>
+        <div class="right">
 
-           <p>
-                  {{
-                    Obj ||
-                        'Motivated ' +
-                                      (profession || 'Computer Science Student') +
-                                                                                  ' seeking a front-end development position where I can apply my programming skills and contribute to innovative web applications while continuing to grow professionally.'
-                  }}
-</p>
+            <section>
+                <h3>PROFILE</h3>
 
-            <h2>EDUCATION</h2>
-
-            <p><strong>School / University Name:</strong></p>
-            <p>
-                {{ School || " Mohammed V University" }}
+                <p>Motivated profession Computer Science Student seeking opportunities to develop professional skills while contributing to innovative projects.
                 
-            </p>
+                </p>
+            </section>
 
-            <p><strong>Degree:</strong></p>
-            <p>
-               {{Degree || " Bachelor's Degree" }}
-                
-            </p>
+            <section>
+                <h3>EDUCATION</h3>
 
-            <p><strong>Field of Study:</strong></p>
-            <p>
-               {{ Field || " Computer Science" }}
-                
-            </p>
+                <h4>Mohammed V University</h4>
 
-            <h2>EXPERIENCE</h2>
+                <p>Bachelor's Degree</p>
 
-            <p>
-                    {{
-    Experience ||
-    "Front-End Development Intern - TechSolutions Morocco Developed responsive web pages using HTML, CSS, and JavaScript. Collaborated with designers to improve user experience. Fixed bugs and optimized website performance. Participated in daily team meetings and code reviews."
-                }}</p>
+                <p>Computer Science</p>
 
-            <h2>PROJECTS</h2>
+            </section>
 
-            <p><strong>Project Name:</strong> </p>
-            <p>
-                
-                {{ PN || "Online CV Generator" }}
-            </p>
+            <section>
+                <h3>EXPERIENCE</h3>
 
-            <p><strong>Technologies Used:</strong></p>
-            <p>
-               {{ TU || " HTML, CSS, JavaScript" }}
-                
-            </p>
+                <p>Experience Front-End Development Intern - TechSolutions Morocco. Developed responsive websites using HTML, CSS and JavaScript while collaborating with designers and improving website performance.
+                </p>
 
-            <p>
-               {{ Description || " Developed a web application that allows users to create professional   CVs by filling out a form and exporting the generated CV as a PDF document." }}
-                
-            </p>
+            </section>
+
+            <section>
+
+                <h3>PROJECT</h3>
+
+                <p><strong>Name:</strong> Online CV Generator</p>
+
+                <p><strong>Technologies:</strong> HTML, CSS, JavaScript, Vue.js</p>
+
+                <p>
+                   <strong>Description:</strong> Developed a web application that allows users to create and export professional resumes as PDF files.
+    
+                </p>
+
+            </section>
+
         </div>
 
     </div>
- </div>
+
 </div>
 </template>
 
 
-
-
-
 <style scoped>
-.right:hover{
-     transform: translateY(-3px);
-    box-shadow: 8px 12px rgba(253, 253, 253, 0.12);
-}
-.right {
-    width: 300px;
-    min-height: 425px;
-    background: #000000;
-    border-radius: 10px;
-    overflow: hidden;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-.cv-name {
-    text-align: center;
-    padding: 12px;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.cv-body {
+/* YOUR BASE STYLES - DO NOT CHANGE */
+.resume{
+    width:320px;
+    min-height:500px;
+    max-height:500px;
+    background:#faf9f6;
+    border-radius:18px;
+    overflow:hidden;
+    font-family:Georgia, 'Times New Roman', serif;
+    color:#2d2d2d;
+    box-shadow:0 15px 35px rgba(0,0,0,.18);
+    transition:.3s;
     display: flex;
+    flex-direction: column;
 }
+.resume:hover{ transform:scale(1.02); }
 
-.r1 {
-    width: 35%;
-    background: #333;
-    padding: 10px;
-    box-sizing: border-box;
-}
+/* NEW LAYOUT & THEME */
+.header { padding: 18px 14px 10px 14px; border-bottom: 3px double #1b365d; }
+.header h1 { font-size: 21px; margin: 0; color: #1b365d; font-weight: bold; }
+.header p { font-size: 11px; margin: 1px 0 0 0; color: #5c768d; font-weight: bold; }
 
-.r2 {
-    width: 65%;
-    padding: 10px;
-    box-sizing: border-box;
-}
+.content { display: flex; flex: 1; font-size: 9.5px; line-height: 1.4; }
+.left { width: 36%; padding: 12px; }
+.right { width: 64%; padding: 12px; }
 
-.right h2:not(.cv-name) {
-    color: #b3c5ec;
-    font-size: 11px;
-    margin: 8px 0 5px;
-}
-
-.right p {
-    color: white;
-    font-size: 8px;
-    line-height: 1.4;
-    margin-bottom: 6px;
-    word-break: break-word;
-}
-
-.right strong {
-    font-size: 8px;
-}
-
-.right ul {
-    padding-left: 12px;
-    margin: 4px 0;
-}
-
-.right li {
-    font-size: 8px;
-    margin-bottom: 3px;
-}
+h3 { font-size: 10px; margin: 0 0 4px 0; color: #1b365d; font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
+h4 { font-size: 9.5px; margin: 4px 0 1px 0; font-weight: bold; color: #333; }
+p, ul { margin: 0 0 6px 0; padding: 0; list-style: none; color:black;}
+section { margin-bottom: 10px; }
 </style>
