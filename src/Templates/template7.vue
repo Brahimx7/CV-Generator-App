@@ -22,7 +22,7 @@
 
     <div class="content">
 
-        <div class="left">
+       
 
             <section>
                 <h3>CONTACT</h3>
@@ -52,9 +52,9 @@
                 <p>{{ Lang || "Arabic (Native), English (Advanced), French (Intermediate)" }}</p>
             </section>
 
-        </div>
+      
 
-        <div class="right">
+       
 
             <section>
                 <h3>PROFILE</h3>
@@ -111,7 +111,7 @@
 
         </div>
 
-    </div>
+    
 
 </div>
 </template>
