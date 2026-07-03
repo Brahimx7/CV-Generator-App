@@ -57,4 +57,14 @@
   -webkit-text-fill-color: transparent;
   margin-bottom: 40px;
 }
+#name a{
+    text-decoration: none;
+    color: inherit; 
+    display: block;
+}
+li a {
+   text-decoration: none;
+    color: inherit; 
+    display: block;
+}
 </style>

@@ -1,4 +1,7 @@
 <script setup>
+import { useRouter } from 'vue-router'
+const router = useRouter()
+
 import NavBar from '../components/NavBar.vue'
 import { ref } from 'vue'
 import t1 from '../Templates/template1.vue'
@@ -12,6 +15,7 @@ import t8 from '../Templates/template8.vue'
 import t9 from '../Templates/template9.vue'
 
 import { userUsername } from '../stores/user'
+import { useTemplate } from '../stores/template.js'
 
 const userStore = userUsername()
 
@@ -49,9 +53,17 @@ SS.value =''
 Lang.value = ''
 TU.value = ''
 Description.value =''
-PN= ''
+PN.value= ''
 }
 
+
+const template = useTemplate()
+
+function chooseTemplate(number){
+template.selectTemplate(number)
+router.push('/generate')
+
+}
 
 </script>
 
@@ -125,64 +137,91 @@ PN= ''
   <div class="template-card">
     <t1 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t1')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t2 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t2')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t3 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t3')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t4 class="slide" />
    
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t4')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t5 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t5')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t6 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t6')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t7 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-   
+<button
+    class="use-btn"
+    @click="chooseTemplate('t7')">
+    Use this Template
+</button>   
   </div>
 
   <div class="template-card">
     <t8 class="slide" />
    
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t8')">
+    Use this Template
+</button>    
   </div>
 
   <div class="template-card">
     <t9 class="slide" />
     
-      <button class="use-btn">Use Template</button>
-    
+<button
+    class="use-btn"
+    @click="chooseTemplate('t9')">
+    Use this Template
+</button>    
   </div>
 
 </div>
@@ -219,18 +258,24 @@ PN= ''
 
 .use-btn {
     padding: 12px 24px;
-    font-size: 12px;
+    font-size: 14px;
     border: none;
     border-radius: 8px;
     background: linear-gradient(to right,hsl(0, 0%, 50%),hsl(0, 0%, 20%));
-    color: white;
     cursor: pointer;
     transition: 0.2s;
-    width: 150px;
+    width: 180px;
     position: absolute;
-    left: 28%;
-    top: 40%;
+    left: 20%;
+    top: 44%;
     opacity: 0;
+    font-weight:bold;
+}
+
+.use-btn a {
+    text-decoration: none;
+    color: inherit; 
+    display: block;
 }
 
 .use-btn:hover {

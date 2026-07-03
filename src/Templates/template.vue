@@ -125,7 +125,12 @@
 
 
 <style scoped>
-
+.preview {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
 .preview .right {
     transform: scale(0.45);
     transform-origin: top center;
