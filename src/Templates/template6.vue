@@ -1,19 +1,19 @@
 <script setup>
-
+import { useInfo } from '../stores/userinfo.js'
+const use = useInfo()
 </script>
-
 
 <template>
 <div class="resume">
 
     <div class="header">
         <h1> 
-            {{ fullName || "Sarah Johnson" }}
+            {{ use.fullName || "Sarah Johnson" }}
         </h1>
         
         
           <p>
-              {{ city || "Rabat, Morocco" }}
+              {{ use.city || "Rabat, Morocco" }}
                 
           </p>
 
@@ -26,9 +26,9 @@
             <section>
                 <h3>CONTACT</h3>
                  <ul>
-                    <li>{{ city || "Rabat, Morocco" }}</li>
-                    <li>📞 {{tel || "+212 612 345 678" }}</li>
-                    <li>✉ {{ email || "sarahj@gmail.com" }}</li>
+                    <li>{{ use.city || "Rabat, Morocco" }}</li>
+                    <li>📞 {{use.tel || "+212 612 345 678" }}</li>
+                    <li>✉ {{ use.email || "sarahj@gmail.com" }}</li>
                  </ul>
                 
             </section>
@@ -38,17 +38,17 @@
 
                 <h4>Technical Skills</h4>
                 <p>
-                    {{ TS || "HTML, CSS, JavaScript, Vue.js, Git, GitHub" }}
+                    {{ use.TS || "HTML, CSS, JavaScript, Vue.js, Git, GitHub" }}
                 </p>
 
                 <h4>Soft Skills</h4>
-                <p> {{ SS || "Teamwork, Communication, Problem Solving, Time Management, Adaptability" }}</p>
+                <p> {{ use.SS || "Teamwork, Communication, Problem Solving, Time Management, Adaptability" }}</p>
             </section>
 
             <section>
                 <h3>LANGUAGES</h3>
 
-                <p>{{ Lang || "Arabic (Native), English (Advanced), French (Intermediate)" }}</p>
+                <p>{{ use.Lang || "Arabic (Native), English (Advanced), French (Intermediate)" }}</p>
             </section>
 
         </div>
@@ -60,9 +60,9 @@
 
                 <p>
                     {{
-                    Obj ||
+                    use.Obj ||
                         'Motivated ' +
-                                      (profession || 'Computer Science Student') +
+                                      (use.profession || 'Computer Science Student') +
                                                                                   ' seeking a front-end development position where I can apply my programming skills and contribute to innovative web applications while continuing to grow professionally.'
                   }}
                 
@@ -72,11 +72,11 @@
             <section>
                 <h3>EDUCATION</h3>
 
-                <h4> {{ School || " Mohammed V University" }}</h4>
+                <h4> {{ use.School || " Mohammed V University" }}</h4>
 
-                <p> {{Degree || " Bachelor's Degree" }}</p>
+                <p> {{use.Degree || " Bachelor's Degree" }}</p>
 
-                <p>{{ Field || " Computer Science" }}</p>
+                <p>{{ use.Field || " Computer Science" }}</p>
 
             </section>
 
@@ -85,7 +85,7 @@
 
                 <p>
                       {{
-                       Experience ||
+                       use.Experience ||
                        "Front-End Development Intern - TechSolutions Morocco Developed responsive web pages using HTML, CSS, and JavaScript. Collaborated with designers to improve user experience. Fixed bugs and optimized website performance. Participated in daily team meetings and code reviews."
                 }}
                 </p>
@@ -96,13 +96,13 @@
 
                 <h3>PROJECT</h3>
 
-                <p><strong>Name:</strong>  {{ PN || "Online CV Generator" }}</p>
+                <p><strong>Name:</strong>  {{ use.PN || "Online CV Generator" }}</p>
 
-                <p><strong>Technologies:</strong>{{ TU || " HTML, CSS, JavaScript" }}</p>
+                <p><strong>Technologies:</strong>{{ use.TU || " HTML, CSS, JavaScript" }}</p>
 
                 <p>
                    <strong>Description:</strong> 
-                                  {{ Description || " Developed a web application that allows users to create professional   CVs by filling out a form and exporting the generated CV as a PDF document." }}
+                                  {{ use.Description || " Developed a web application that allows users to create professional   CVs by filling out a form and exporting the generated CV as a PDF document." }}
                                   
                 </p>
 
@@ -140,9 +140,9 @@
 .header h1 { font-size: 21px; margin: 0; color: #3d5a52; }
 .header p { font-size: 11px; margin: 2px 0 0 0; color: #6b817a; font-style: italic; }
 
-.content { display: flex; flex: 1; font-size: 10px; line-height: 1.3; }
-.left { width: 38%; padding: 12px; background: #f3f5f2; }
-.right { width: 62%; padding: 12px; }
+.content { display: flex; flex: 1; font-size: 10px; line-height: 1.3;overflow-y: auto; box-sizing: border-box; padding: 12px; }
+.left { width: 38%; background: #f3f5f2; } 
+.right { width: 62%;   }
 
 h3 { font-size: 11px; margin: 0 0 6px 0; color: #3d5a52; font-weight: bold; border-bottom: 1px solid #adbbc4; }
 h4 { font-size: 10px; margin: 4px 0 2px 0; color: #6b817a; }

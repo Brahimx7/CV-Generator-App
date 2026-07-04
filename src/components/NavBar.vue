@@ -36,7 +36,7 @@
 }
 
 .nav ul li{
-  background: linear-gradient(to right, hsl(240, 100%, 50%),hsl(240, 100%, 30%));
+  background: linear-gradient(to right, hsl(240, 22%, 65%),hsl(240, 25%, 37%));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   font-size: 30px;
@@ -46,8 +46,8 @@
 }
 .nav ul li:hover{
   opacity: 0.95;
-  box-shadow: 0px 4px 20px hsl(0, 0%, 20%);
-  
+  box-shadow: 0px 4px 20px hsl(0, 0%, 85%);
+  border-radius: 6px;
 }
 #name {
   font-size: 1.8rem;

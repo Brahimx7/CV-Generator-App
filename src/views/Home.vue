@@ -19,42 +19,8 @@ import { useTemplate } from '../stores/template.js'
 
 const userStore = userUsername()
 
-const fullName = ref('')
-const profession = ref('')
-const email = ref('')
-const city = ref('')
-const tel = ref('')
-const School = ref('')
-const Degree = ref('')
-const Field = ref('')
-const Obj= ref('')
-const Experience = ref('')
-const TS= ref('')
-const SS= ref('')
-const Lang= ref('')
-const TU= ref('')
-const Description= ref('')
-const PN= ref('')
 
 
-function reset(){
-fullName.value = ''
-profession.value = ''
-email.value = ''
-city.value = ''
-tel.value = ''
-School.value = ''
-Degree.value = ''
-Field.value = ''
-Obj.value = ''
-Experience.value ='' 
-TS.value = ''
-SS.value =''
-Lang.value = ''
-TU.value = ''
-Description.value =''
-PN.value= ''
-}
 
 
 const template = useTemplate()

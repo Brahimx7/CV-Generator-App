@@ -1,6 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import { ref } from 'vue'
+import { useInfo } from '../stores/userinfo.js'
+import {onMounted , ref } from 'vue'
 import t1 from '../Templates/template1.vue'
 import t2 from '../Templates/template2.vue'
 import t3 from '../Templates/template3.vue'
@@ -27,24 +28,14 @@ import { useTemplate } from '../stores/template'
 const templateStore = useTemplate()
 
 
-const fullName = ref('')
-const profession = ref('')
-const email = ref('')
-const city = ref('')
-const tel = ref('')
-const School = ref('')
-const Degree = ref('')
-const Field = ref('')
-const Obj= ref('')
-const Experience = ref('')
-const TS= ref('')
-const SS= ref('')
-const Lang= ref('')
-const TU= ref('')
-const Description= ref('')
-const PN= ref('')
+const usernameinput = ref(null)
+
+onMounted(() => {
+usernameinput.value.focus()
+})
 
 
+const use =useInfo()
 </script>
 <template>
    <div class="name"> <h2 id="webname"><RouterLink to="/">ResumeCraft  </RouterLink></h2>  </div>
@@ -57,58 +48,58 @@ const PN= ref('')
           <fieldset>
            <legend>👤 Personal Information</legend>
            <label for="FullName">Full Name</label><br>
-          <input type="text" id="FullName" required placeholder="Ahmed chakir" v-model="fullName"><br><br>
+          <input type="text" id="FullName" required placeholder="Ahmed chakir" v-model="use.fullName" ref="usernameinput"><br><br>
           <label for="Profession">Profession</label><br>
-          <input type="text" id="Profession" required placeholder="Computer Science Student" v-model="profession"><br><br>
+          <input type="text" id="Profession" required placeholder="Computer Science Student" v-model="use.profession"><br><br>
          <label for="Email">Email</label><br>
-         <input type="email" id="Email" required placeholder="ahmed39@gmail.com" v-model="email"><br><br>
+         <input type="email" id="Email" required placeholder="ahmed39@gmail.com" v-model="use.email"><br><br>
           <label for="AddressCity">Address / City</label><br>
-          <input type="text" id="AddressCity" required placeholder=" Kenitra, Morocco" v-model="city"><br><br>
+          <input type="text" id="AddressCity" required placeholder=" Kenitra, Morocco" v-model="use.city"><br><br>
           <label for="PN">Phone number</label><br>
-          <input type="tele" id="PN" required placeholder="+212 762 728 353" v-model="tel"> <br><br>
+          <input type="tele" id="PN" required placeholder="+212 762 728 353" v-model="use.tel"> <br><br>
         </fieldset>
         <fieldset>
               <legend>🎓 Education</legend>
                 <label for="school">School / University Name</label><br>
-                <input type="text" id="school" v-model="School"><br><br>
+                <input type="text" id="school" v-model="use.School"><br><br>
                 <label for="degree">Degree</label><br>
-                <input type="text" id="degree" v-model="Degree"><br><br>
+                <input type="text" id="degree" v-model="use.Degree"><br><br>
                 <label for="FS">Field of Study</label><br>
-                <input type="text" id="FS" v-model="Field"><br><br>
+                <input type="text" id="FS" v-model="use.Field"><br><br>
         </fieldset>
 
         <fieldset>
             <legend>Objective</legend>
-            <textarea v-model="Obj"></textarea>
+            <textarea v-model="use.Obj"></textarea>
         </fieldset>
 
           <fieldset>
                 <legend>Experience</legend>
-                <textarea v-model="Experience"></textarea>
+                <textarea v-model="use.Experience"></textarea>
           </fieldset>
 
           <fieldset>
              <legend>Skills / Languages</legend>
                 <label for="technical">Technical Skills</label><br>
-                <input type="text" id="technical" placeholder=" C, JavaScript, HTML, CSS, Vue.js" v-model="TS"><br><br>
+                <input type="text" id="technical" placeholder=" C, JavaScript, HTML, CSS, Vue.js" v-model="use.TS"><br><br>
                 <label for="soft">Soft Skills</label><br>
-                <input type="text" id="soft" placeholder="Teamwork, Communication, Problem Solving" v-model="SS"><br><br>
+                <input type="text" id="soft" placeholder="Teamwork, Communication, Problem Solving" v-model="use.SS"><br><br>
                 <label for="lang">Languages</label><br>
-                <input type="text" id="lang" placeholder="English (Intermediate), French (Intermediate)" v-model="Lang"><br><br>
+                <input type="text" id="lang" placeholder="English (Intermediate), French (Intermediate)" v-model="use.Lang"><br><br>
           </fieldset>
 
            <fieldset>
                 <legend>🚀 Projects</legend>
                 <label for="Pname">Project Name</label><br>
-                <input type="text" id="Pname" v-model="PN"><br><br>
+                <input type="text" id="Pname" v-model="use.PN"><br><br>
                 <label for="TU">Technologies Used</label><br>
-                <input type="text" id="TU" v-model="TU"><br><br>
+                <input type="text" id="TU" v-model="use.TU"><br><br>
                 <label for="desc">Description</label><br>
-                <textarea id="desc" v-model="Description"></textarea>
+                <textarea id="desc" v-model="use.Description"></textarea>
             </fieldset>
 
         <button type="submit">Generate My CV</button>
-        <button type="reset" @click="reset">Reset</button>
+        <button type="reset" @click="use.reset()"">Reset</button>
       </form>
     </div>
 
