@@ -193,7 +193,7 @@ router.push('/generate')
 </div>
 
 
-
+console.log(localStorage.getItem('cvData'))
 
 
 </template>

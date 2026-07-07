@@ -36,6 +36,12 @@ usernameinput.value.focus()
 
 
 const use =useInfo()
+
+
+
+const resume = ref(null)
+
+
 </script>
 <template>
    <div class="name"> <h2 id="webname"><RouterLink to="/">ResumeCraft  </RouterLink></h2>  </div>
@@ -98,7 +104,7 @@ const use =useInfo()
                 <textarea id="desc" v-model="use.Description"></textarea>
             </fieldset>
 
-        <button type="submit">Generate My CV</button>
+        <button type="submit"  @click="downloadPDF">Generate My CV</button>
         <button type="reset" @click="use.reset()"">Reset</button>
       </form>
     </div>
@@ -108,12 +114,16 @@ const use =useInfo()
 
 
 
-     <div class="right">
-      <component
+     <div class="right" ref="resume" >
+      <component 
             :is="templates[templateStore.selectedTemplate]"
         />
     </div>
 
+    <div ref="pdfResume" class="pdf-wrapper">
+    <component :is="templates[templateStore.selectedTemplate]" />
+    </div>    
+ 
 </div>
 
 </template>
@@ -261,6 +271,7 @@ const use =useInfo()
     color: #ef4444;
     border-color: rgba(239, 68, 68, 0.2);
 }
+
 
 
 

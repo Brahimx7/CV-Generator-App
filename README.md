@@ -1,38 +1,55 @@
-# cv-generator-app
+# ResumeCraft
 
-This template should help get you started developing with Vue 3 in Vite.
+## Description
 
-## Recommended IDE Setup
+ResumeCraft is a web application developed with Vue 3 that allows users to create professional resumes easily. Users can fill in their personal information, education, work experience, and skills, choose from multiple resume templates, preview the result in real time, and export their resume as a PDF.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Features
 
-## Recommended Browser Setup
+- User login interface
+- Personal information form
+- Education, experience, and skills management
+- Multiple professional CV templates
+- Live resume preview
+- Responsive design
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Technologies
 
-## Customize configuration
+- Vue 3
+- Vite
+- Vue Router
+- Pinia
+- HTML
+- CSS
+- JavaScript
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Installation
 
-## Project Setup
+Clone the repository:
 
-```sh
+```bash
+git clone https://github.com/Brahimx7/CV-Generator-App/blob/main/README.md
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+Run the development server:
 
-```sh
+```bash
 npm run dev
 ```
 
-### Compile and Minify for Production
+Build the project:
 
-```sh
+```bash
 npm run build
 ```
+
+## Future Improvements
+
+- Real user authentication
+- PDF export
