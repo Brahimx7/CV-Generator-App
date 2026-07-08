@@ -12,6 +12,15 @@ import t7 from '../Templates/template7.vue'
 import t8 from '../Templates/template8.vue'
 import t9 from '../Templates/template9.vue'
 
+import t1pdf from '../Templatespdf/Template1pdf.vue'
+import t2pdf from '../Templatespdf/Template2pdf.vue'
+import t3pdf from '../Templatespdf/Template3pdf.vue'
+import t4pdf from '../Templatespdf/Template4pdf.vue'
+import t5pdf from '../Templatespdf/Template5pdf.vue'
+import t6pdf from '../Templatespdf/Template6pdf.vue'
+import t7pdf from '../Templatespdf/Template7pdf.vue'
+import t8pdf from '../Templatespdf/Template8pdf.vue'
+import t9pdf from '../Templatespdf/Template9pdf.vue'
 
 const templates = {
     t1,
@@ -37,11 +46,51 @@ usernameinput.value.focus()
 
 const use =useInfo()
 
+import { jsPDF } from "jspdf"
+import html2canvas from "html2canvas"
+
+const pdfResume = ref(null)
+
+const pdfTemplates = {
+    t1: t1pdf,
+    t2: t2pdf,
+    t3: t3pdf,
+    t4: t4pdf,
+    t5: t5pdf,
+    t6: t6pdf,
+    t7: t7pdf,
+    t8: t8pdf,
+    t9: t9pdf
+  
+}
 
 
-const resume = ref(null)
+const downloadPDF = async () => {
+  const element = pdfResume.value
 
+  if (!element) return
 
+  const canvas = await html2canvas(element, {
+    scale: 3,
+    useCORS: true,
+    backgroundColor: "#ffffff"
+  })
+
+  const imgData = canvas.toDataURL("image/png")
+
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4"
+  })
+
+  const pdfWidth = pdf.internal.pageSize.getWidth()
+  const pdfHeight = pdf.internal.pageSize.getHeight()
+
+  pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight)
+
+  pdf.save("ResumeCraft.pdf")
+}
 </script>
 <template>
    <div class="name"> <h2 id="webname"><RouterLink to="/">ResumeCraft  </RouterLink></h2>  </div>
@@ -120,9 +169,9 @@ const resume = ref(null)
         />
     </div>
 
-    <div ref="pdfResume" class="pdf-wrapper">
-    <component :is="templates[templateStore.selectedTemplate]" />
-    </div>    
+   <div ref="pdfResume" class="pdf-wrapper">
+     <component :is="pdfTemplates[templateStore.selectedTemplate]" />
+     </div>
  
 </div>
 
@@ -133,6 +182,13 @@ const resume = ref(null)
 
 
 <style >
+.pdf-wrapper {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  background: white;
+}
+
 * {
   margin: 0;
   padding: 0;

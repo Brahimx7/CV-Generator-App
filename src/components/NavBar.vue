@@ -1,10 +1,18 @@
+<script setup>
+import { useRoute } from 'vue-router';
+
+const route = useRoute()
+</script>
+
+
+
 <template>
 
  <nav class="nav">
 <h2 id="name"><RouterLink to="/">ResumeCraft  </RouterLink></h2>
 <ul>
   <li><RouterLink to="/signin">Sign In</RouterLink></li>
-  <li><RouterLink to="/contact"> Contact us </RouterLink></li>
+  <li v-if="route.path !== '/signin'"><RouterLink to="/#contact"> Contact us </RouterLink></li>
 
 </ul>
   </nav>

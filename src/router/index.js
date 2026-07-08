@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/Home.vue'
 import SignInView from '../views/SignInView.vue'
-import ContactUs from '../views/contact.vue'
 import createcv from '../views/generatecv.vue'
 
 const router = createRouter({
@@ -15,16 +14,24 @@ const router = createRouter({
     path: '/signin',
     component: SignInView
   },
-  {
-    path : '/Contact',
-    component : ContactUs
-  },
+
   {
     path:'/generate' , 
     component : createcv
   }
 
          ],
+
+           scrollBehavior(to) {
+    if (to.hash) {
+      return {
+        el: to.hash,
+        behavior: 'smooth'
+      }
+    }
+
+    return { top: 0 }
+  }
 
 
 })

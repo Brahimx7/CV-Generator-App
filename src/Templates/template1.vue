@@ -130,20 +130,7 @@ max-height:500px;
     transition:.3s;
 }
 
-.resume.export {
-   width: 794px;
-    min-height: 1123px;
-    max-height: none;
 
-    border-radius: 0;
-    overflow: visible;
-    box-shadow: none;
-
-    transform: scale(2.48);
-    transform-origin: top left;
-
-    background: white;
-}
 
 .resume:hover{
     transform:scale(1.02);

@@ -42,7 +42,7 @@ onMounted(()=>{
                 <label for="email">Email:</label>
                 <input type="email" required v-model="mail" ><br>
                 <label for="pass">Password : </label>
-                <input :type="showPassword ? 'text' : 'password' " minlength="8" v-model="password" required>
+                <input :type="showPassword ? 'text' : 'password' " minlength="8" maxlength="20" v-model="password" required>
                 <label>
                 <input type="checkbox" v-model="showPassword">
                 Show Password

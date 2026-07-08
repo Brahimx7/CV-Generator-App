@@ -3,6 +3,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 import NavBar from '../components/NavBar.vue'
+import contact from './contact.vue'
 import { ref } from 'vue'
 import t1 from '../Templates/template1.vue'
 import t2 from '../Templates/template2.vue'
@@ -192,9 +193,9 @@ router.push('/generate')
 
 </div>
 
-
-console.log(localStorage.getItem('cvData'))
-
+<div id="contact">
+    <contact />
+</div>
 
 </template>
 
