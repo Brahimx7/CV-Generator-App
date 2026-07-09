@@ -2,8 +2,9 @@ import { defineStore } from 'pinia'
 
 import { ref } from 'vue'
 
-export const userUsername = defineStore('user', () => {
+export const userSigned = defineStore('user', () => {
   const username = ref('')
- 
-  return { username }
+  const mail = ref ('')
+  const password = ref ('')
+  return { username,mail,password }
 })

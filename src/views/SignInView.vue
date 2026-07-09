@@ -5,20 +5,15 @@ import {onMounted, ref } from 'vue'
 
 import Navbar from '../components/Navbar.vue'
 
-import { userUsername } from '../stores/user'
+import { userSigned } from '../stores/user'
 
-const Username = ref ('')
-const mail = ref ('')
-const password = ref ('')
+
 const showPassword= ref(false)
 
-const userStore = userUsername()
+const userStore = userSigned()
 const router=useRouter()
 
 function submitForm() {
-  userStore.username = Username.value
-
-  console.log(userStore.username)
 
   router.push('/')
 }
@@ -38,11 +33,11 @@ onMounted(()=>{
         <form class="signup-form" @submit.prevent="submitForm">
             <fieldset>
                 <label for="username">Username : </label>
-                <input type="text" required v-model="Username" ref="usernameinput"><br>
+                <input type="text" required v-model="userStore.username" ref="usernameinput"><br>
                 <label for="email">Email:</label>
-                <input type="email" required v-model="mail" ><br>
+                <input type="email" required v-model="userStore.mail" ><br>
                 <label for="pass">Password : </label>
-                <input :type="showPassword ? 'text' : 'password' " minlength="8" maxlength="20" v-model="password" required>
+                <input :type="showPassword ? 'text' : 'password' " minlength="8" maxlength="20" v-model="userStore.password" required>
                 <label>
                 <input type="checkbox" v-model="showPassword">
                 Show Password

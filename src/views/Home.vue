@@ -15,13 +15,19 @@ import t7 from '../Templates/template7.vue'
 import t8 from '../Templates/template8.vue'
 import t9 from '../Templates/template9.vue'
 
-import { userUsername } from '../stores/user'
+import { userSigned } from '../stores/user'
 import { useTemplate } from '../stores/template.js'
 
-const userStore = userUsername()
+const userStore = userSigned()
 
 
+import { onMounted } from 'vue'
 
+onMounted(() => {
+  console.log(userStore.username)
+  console.log(userStore.mail)
+   console.log(userStore.password)
+})
 
 
 const template = useTemplate()
@@ -37,7 +43,7 @@ router.push('/generate')
 <template>
 
      <NavBar />
- 
+
 
     <div class="left">
       <h2 class="h1">Welcome {{ userStore.username  || "to ResumeCraft"}}</h2>
