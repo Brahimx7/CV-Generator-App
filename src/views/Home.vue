@@ -85,22 +85,26 @@ router.push('/generate')
 
     <h2 id="works">How It Works</h2>
     <div class="expl">
-     <div class="expll">
+         <div class="expll">
+        <h2>Choose a Template </h2>
+        <p>Select the resume template that best matches your style and preferences.</p>
+       </div>
+      <div class="expll">
         <h2>Fill in your information</h2>
         <p>Enter your personal details, education, skills, projects, and experience.</p>
-     </div>
+      </div>
+       <div class="expll">
+         <h2>Preview instantly</h2>
+         <p>See your resume update in real time while you edit.</p>
+       </div>
      <div class="expll">
-     <h2>Preview instantly</h2>
-     <p>See your resume update in real time while you edit.</p>
-     </div>
-     <div id="col3">
-        <h2>Download and apply</h2>
-        <p>Generate a professional CV and start applying for opportunities with confidence.</p>
-     </div>
+         <h2>Download and apply</h2>
+         <p>Generate a professional CV and start applying for opportunities with confidence.</p>
+       </div>
     </div>
 
   <h2 class="choose">Choose your template </h2>
-  
+ 
 
 
 
@@ -323,6 +327,7 @@ body{
     grid-template-columns: repeat(2,1fr);
     gap: 20px;
     color: rgb(28, 17, 17);
+    margin-bottom: 80px;
 }
 #col3{
   position: relative;
