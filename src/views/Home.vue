@@ -372,6 +372,103 @@ padding: 30px;
 }
 
 
+@media (max-width: 768px) {
+
+body{
+    margin:0;
+    overflow-x:hidden;
+}
+
+/* Hero */
+.left{
+    padding:40px 20px;
+    text-align:center;
+}
+
+.left h2.h1{
+    font-size:2.3rem;
+    line-height:1.2;
+}
+
+#name2{
+    font-size:1.4rem;
+    padding:10px 0;
+}
+
+/* Why Choose */
+.whychoose{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:20px;
+}
+
+.reason{
+    padding:20px;
+}
+
+/* How it Works */
+#works{
+    font-size:2rem;
+}
+
+.expl{
+    grid-template-columns:1fr;
+    gap:20px;
+    padding:20px;
+    justify-items:center;
+}
+
+.expll{
+    width:100%;
+    max-width:100%;
+    padding:20px;
+    box-sizing:border-box;
+}
+
+/* Choose Template */
+.choose{
+    font-size:2.2rem;
+    margin-bottom:50px;
+}
+
+/* Templates */
+.slides{
+    grid-template-columns:1fr;
+    gap:35px;
+    justify-items:center;
+}
+
+.template-card{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.slide{
+    transform:scale(.8);
+    transform-origin:top center;
+}
+
+/* Button */
+.use-btn{
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:170px;
+    opacity:1;
+}
+
+.use-btn:hover{
+    transform:translate(-50%,-50%) scale(1.1);
+}
+
+#contact{
+    margin-top:40px;
+}
+
+}
+
+
 
 
 </style>

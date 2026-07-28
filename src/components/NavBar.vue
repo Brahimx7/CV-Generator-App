@@ -75,4 +75,29 @@ li a {
     color: inherit; 
     display: block;
 }
+
+
+@media (max-width:768px){
+
+.nav{
+    padding:15px 20px;
+}
+
+#name{
+    font-size:24px;
+    margin-bottom:0;
+   
+}
+
+.nav ul{
+    gap:15px;
+}
+
+.nav ul li{
+    font-size:20px;
+    padding:0;
+}
+
+}
+
 </style>
