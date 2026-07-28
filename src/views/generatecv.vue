@@ -329,6 +329,82 @@ const downloadPDF = async () => {
 }
 
 
+@media (max-width: 768px) {
 
+  #webname {
+    font-size: 2rem;
+    width: 100%;
+    margin: 20px auto;
+    padding: 15px;
+    border-bottom: none;
+  }
+
+  .evr {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-left: 0;
+    padding: 20px 15px;
+  }
+
+  .middle {
+    max-height: none;
+    overflow: visible;
+    width: 100%;
+    padding: 20px;
+    border-radius: 12px;
+  }
+
+  .formulaire {
+    gap: 18px;
+  }
+
+  .middle fieldset {
+    width: 100%;
+  }
+
+  .middle legend {
+    font-size: 1rem;
+  }
+
+  .middle label {
+    font-size: .8rem;
+  }
+
+  .middle input,
+  .middle textarea {
+    font-size: .95rem;
+    padding: 12px;
+    width: 100%;
+  }
+
+  .middle textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .middle button {
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+  }
+
+  .right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+
+  .right > * {
+    transform: scale(0.65);
+    transform-origin: top center;
+  }
+
+  .pdf-wrapper {
+    left: -99999px;
+  }
+
+}
 
 </style>

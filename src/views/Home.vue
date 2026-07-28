@@ -451,10 +451,12 @@ body{
 
 /* Button */
 .use-btn{
-    left:50%;
-    top:50%;
+    position: absolute;
+    left: 49%;
+    top: 38%;
     transform:translate(-50%,-50%);
-    width:170px;
+    width:130px;
+    border-radius: 20px;
     opacity:1;
 }
 

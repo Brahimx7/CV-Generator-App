@@ -206,4 +206,17 @@ strong{
     font-size:7px;
     color: black;
 }
+
+@media (max-width: 768px){
+
+.resume{
+    transform: scale(.85);
+    transform-origin: top center;
+}
+
+.resume:hover{
+    transform: scale(.87);
+}
+
+}
 </style>
