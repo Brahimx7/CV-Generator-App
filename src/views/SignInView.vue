@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 
 import {onMounted, ref } from 'vue'
 
-import Navbar from '../components/Navbar.vue'
+import NavBar from '../components/NavBar.vue'
 
 import { userSigned } from '../stores/user'
 
@@ -27,7 +27,7 @@ onMounted(()=>{
 
 
 <template>
-    <Navbar />
+    <NavBar />
 
     <div class="SU"> 
         <form class="signup-form" @submit.prevent="submitForm">
