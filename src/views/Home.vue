@@ -17,7 +17,10 @@ import t9 from '../Templates/template9.vue'
 
 import { userSigned } from '../stores/user'
 import { useTemplate } from '../stores/template.js'
+import { useInfo } from '../stores/userinfo.js'
 
+
+const userstore=useInfo()
 const userStore = userSigned()
 
 
@@ -27,6 +30,7 @@ onMounted(() => {
   console.log(userStore.username)
   console.log(userStore.mail)
    console.log(userStore.password)
+   console.log(localStorage.getItem('cvData'))
 })
 
 
