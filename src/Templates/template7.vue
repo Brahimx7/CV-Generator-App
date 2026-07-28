@@ -145,4 +145,49 @@ h3 { font-size: 9.5px; color: #384861; letter-spacing: 0.5px; font-family: monos
 h4 { font-size: 9.5px; font-weight: bold; }
 p, ul { margin: 0 0 4px 0; padding: 0; list-style: none; color: black;}
 section { margin-bottom: 8px; }
+
+
+@media (max-width: 768px) {
+
+
+  .header {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+
+
+  section {
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  h4 {
+    font-size: 15px;
+  }
+
+ 
+  ul {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+ p,
+  strong{
+    font-size: 15px;
+  }
+  ul {
+    padding-left: 12px;
+  }
+}
 </style>

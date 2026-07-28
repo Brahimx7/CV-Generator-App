@@ -235,4 +235,75 @@ ul{
     color: #1e3955;
 }
 
+
+@media (max-width: 768px) {
+
+  .resume {
+    width: 280px;
+    min-height: auto;
+    max-height: none;
+    transform: scale(1);
+    margin: 0 auto;
+  }
+
+  .resume:hover {
+    transform: scale(1);
+  }
+
+  .header {
+    padding: 15px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .header p {
+    font-size: 15px;
+  }
+
+  .content {
+    display: flex;
+  }
+
+  .left {
+    width: 40%;
+    padding: 8px;
+  }
+
+  .right {
+    width: 60%;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  section {
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+  }
+
+  h4 {
+    font-size: 13px;
+  }
+
+ 
+  ul {
+    font-size: 6.5px;
+    line-height: 1.35;
+  }
+ p,
+  strong{
+    font-size: 11px;
+  }
+  ul {
+    padding-left: 12px;
+  }
+}
+
+
 </style>
